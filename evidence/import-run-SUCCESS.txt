@@ -1,0 +1,33 @@
+目标数据根 : C:\Users\<USERNAME>\.workbuddy
+目标 db     : C:\Users\<USERNAME>\.workbuddy\workbuddy.db
+快照自检   : 1170 条目,损坏无
+快照 db    : {'sessions': 56, 'spaces': 0, 'space_folders': 0, 'workspaces': 56, 'session_usage': 50, 'sessions_visible': 51}
+用户 ID    : <SOURCE_UID> -> <TARGET_UID>
+目标设备 ID: <DEVICE_ID>
+cwd 映射   : 保持原路径(推荐,正文目录名不变)
+目标 db 现状: {'sessions': 2, 'workspaces': 2, 'session_usage': 1, 'spaces': 0, 'space_folders': 0, 'sessions_visible': 1}
+--------------------------------------------------------------
+执行计划:
+  1. 备份目标 db -> C:\Users\<USERNAME>\.workbuddy\migrator-backups-wb
+  2. 解包 projects/ 正文到 <root>/projects/（按 cwd 映射改名）
+  3. 按表导入: sessions, workspaces, session_usage, spaces, space_folders
+  4. 禁止导入: __workbuddy_drizzle_migrations, migration_meta, local_skills, skill_sync_meta, cloud_sync_ledger
+  5. 恢复记忆: 全局改名 / personal 目录 / 工作区 .workbuddy/memory
+  6. 重建 spaces 提到的目录
+--------------------------------------------------------------
+[备份完成] C:\Users\<USERNAME>\.workbuddy\migrator-backups-wb\workbuddy.db.bak-before-import-20261202-200057
+[正文] 写入 344 个文件到 C:\Users\<USERNAME>\.workbuddy\projects
+[db] 源库展开: 319488 字节
+  [导入] sessions: 56 行
+  [导入] workspaces: 56 行
+  [导入] session_usage: 50 行
+  [导入] spaces: 0 行
+  [导入] space_folders: 0 行
+[记忆] 全局 -> C:\Users\<USERNAME>\.workbuddy\memory\<TARGET_UID>_memory.md
+[记忆] personal 5 文件
+[记忆] 工作区 25 文件 -> <SOURCE_WS_ROOT>/<ws>/.workbuddy/memory/
+[目录] 重建 spaces 路径 0 个
+--------------------------------------------------------------
+导入后 db: {'sessions': 58, 'workspaces': 58, 'session_usage': 51, 'spaces': 0, 'space_folders': 0, 'sessions_visible': 52}
+核对: 源会话 56 条,目标命中 56 条
+结果: 通过 —— 重启 WorkBuddy 后按指南做界面验证

@@ -1,0 +1,76 @@
+# WorkBuddy 数据导入 · 阶段交接说明
+
+生成时间: 2026-12-02 19:37 GMT+8
+状态: 阶段 1 已完成; 阶段 2 首次执行因脚本 bug 失败(已修复并沙盒验证); 阶段 2 待重跑; 阶段 3 待重启后验证
+重要: workbuddy.db 仍未导入(319488 字节, 源会话命中 0/56); 344 个正文文件已解包; 当前为可重跑的部分状态, 不需要回滚
+
+## 关键路径
+目标数据根   : C:\Users\<USERNAME>\.workbuddy
+目标 UID     : <TARGET_UID>
+源 UID       : <SOURCE_UID>
+主包         : C:\Users\<USERNAME>\WorkBuddy-Backups\workbuddy-state-20261202-180353.zip
+记忆包       : C:\Users\<USERNAME>\WorkBuddy-Backups\workspace-memory-20261202-180607.zip
+回滚基线     : C:\Users\<USERNAME>\WorkBuddy-Backups\pre-import-backup-20261202-193706\
+一键导入     : C:\Users\<USERNAME>\WorkBuddy-Backups\RUN-IMPORT.bat
+一键回滚     : C:\Users\<USERNAME>\WorkBuddy-Backups\ROLLBACK.bat
+dry-run 留档 : C:\Users\<USERNAME>\WorkBuddy-Backups\dryrun-target-20261202-193706.txt
+
+## 已实证的判定
+- 走 §3 默认路径, 不做 cwd 映射。依据: 导入脚本只改 user_id、不改 cwd(第 326-347 行);
+  projects 目录名由 db.cwd 压缩得出; 源工作区 <SOURCE_WS_ROOT> 仍存在(57 个子目录)。
+- 不用 §4: 改目录名但 db.cwd 不变 -> 「db 有会话、点开空白」; 工作区记忆会写进
+  目标根下不存在的 18 个旧时间戳目录(交集 0)。
+- schema 兼容: sessions 42 列两版列名集合完全一致, 无触发器/外键; 源/目标会话 ID 交集 0。
+- 两个主包等价(sessions 关键字段逐行一致, 仅 1 行 updated_at 差 24 秒), 取 180353。
+- 目标端 drizzle 27 vs 源 24(目标版本更新), 列为不确定项。
+
+## 阶段 2 第一次执行 (2026-12-02 19:44, 失败, 已修复)
+- 用户完全退出成功: 脚本通过 assert_no_writer, 生成
+  workbuddy.db.bak-before-import-20261202-194415, 解包 344 个正文文件。
+- 崩溃点: 原 import_workbuddy.py 第 319 行 BadZipFile: File is not a zip file。
+  根因: 脚本假定快照内 workbuddy.db 是内层 ZIP, 实为裸 SQLite 文件
+  (头部 SQLite format 3)。属阶段 1 审查疏漏。
+- 未写入: 5 张表(源 ID 命中 0/56)、6 个身份文件、工作区记忆。
+- 失败日志: import-run-FAILED-20261202-194415.txt (证据保全)
+- 当前不需要回滚: db 未改, 正文纯新增且零目录冲突, 备份/基线齐全。
+
+## 修复与验证 (2026-12-02 19:5x, 全部通过)
+- 仅改本目录 import_workbuddy.py: 新增 import io; 第 317-320 行改自适应
+  (裸 SQLite 直写 / PK 开头解内层 ZIP / 校验 SQLite format 3 魔数)。
+  源目录 tools\import_workbuddy.py 未改(交付包自包含)。
+- 沙盒 --apply x2: 退出码 0, 56/56 命中, sessions 58 visible 52,
+  第二次数字不变 -> 幂等, 重跑安全。
+- 完整参数组合(含 --workspace-memory): 退出码 0, 工作区记忆 25 个
+  .workbuddy/memory/*.md, 无 .workbuddy-ai 残留。
+- 真实目标端 dry-run 退出码 0; 真实 db 仍 319488 bytes, 零写入。
+
+## 阶段 2 重跑 (用户执行)
+1. 完全退出 WorkBuddy, 含托盘图标与后台进程。
+2. 在「文件资源管理器」中双击 RUN-IMPORT.bat (已指向修复后的脚本副本)。
+   !! 不要在 WorkBuddy 界面内点击打开该 .bat —— 那会立即执行导入。
+3. 观察输出, 必须同时出现:
+   - [db] 源库展开: 319488 字节
+   - [备份完成] ...\migrator-backups-wb\workbuddy.db.bak-before-import-<时间戳>
+   - 核对: 源会话 56 条, 目标命中 56 条
+   - 结果: 通过 —— 重启 WorkBuddy 后按指南做界面验证
+   - EXIT CODE: 0
+4. 任一数字不符或 EXIT CODE 非 0 -> 不要重启, 直接双击 ROLLBACK.bat。
+5. 重启 WorkBuddy, 回到本会话, 让 Agent 执行阶段 3 验证。
+
+## 阶段 3 验证清单 (每项给数字)
+1. db: sessions 58 / workspaces 58 / session_usage 51 / spaces 0 / visible 52
+2. 侧栏 52 条 (= 51 迁入 + 1 当前会话), 不是指南写的 51
+3. 打开 Arduino IDE 那条(302 条消息)正文完整、可续聊
+4. 跨 2-3 个不同工作区会话均能打开、无空白
+5. 会话内问「你的每日记忆文件绝对路径」-> <SOURCE_WS_ROOT>\<ts>\.workbuddy\memory\YYYY-MM-DD.md
+6. 问「跨项目记忆在哪」-> C:\Users\<USERNAME>\.workbuddy\user-76f5...-personal\MEMORY.md
+
+## 回滚
+退出 WorkBuddy -> 双击 ROLLBACK.bat -> 用最新 db 备份覆盖 workbuddy.db + 恢复 6 个身份文件。
+导入新增的 projects\ 目录不删除(纯新增、无冲突, 保留无害)。
+
+## 关键不确定项 (未核实/推断)
+1. 推断: 国内版允许打开 cwd 指向 <SOURCE_WS_ROOT>\... 的历史会话(未真机验证) -> 验证 #4 判定。
+2. 推断: edge-sync 映射无需重建(脚本不处理同步层) -> 由侧栏 52 条判断。
+3. 未核实: drizzle 27 vs 24 多出的 3 个迁移是否引入运行时行为差异(列集合已一致)。
+4. 未核实: workspace-state.json 被源端覆盖后对当前客户端状态的影响。

@@ -1,0 +1,19 @@
+# Raw snapshots / credentials - NEVER commit
+*.zip
+*.db
+*.db-wal
+*.db-shm
+*.bak-before-import-*
+settings.json
+keyblob*
+login-device-nonce*
+connectors/
+
+# Personal backups and runtime artifacts
+pre-import-backup-*/
+migrator-backups-wb/
+import-run.log
+rollback-run.log
+*.pyc
+__pycache__/
+.venv/

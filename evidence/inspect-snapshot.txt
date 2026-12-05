@@ -1,0 +1,35 @@
+====================================================================
+数据根 : C:\Users\<USERNAME>\.workbuddy-ai
+库     : workbuddy.db 312.0 KB + workbuddy.db-wal/workbuddy.db-shm
+用户ID : 文件推断=['<SOURCE_UID>'] 库内=['<SOURCE_UID>']
+设备ID : <DEVICE_ID>
+session 表列数=42  drizzle 迁移=24
+--------------------------------------------------------------------
+行数: sessions=56, workspaces=56, session_usage=50, spaces=0, space_folders=0, local_skills=25, migration_meta=4
+会话: 可见 51 / 已删 5 / 总计 56
+--------------------------------------------------------------------
+正文 jsonl: 命中 53 / 缺 3 / 无 cwd 0  (projects 目录 53 个)
+  ! 01e208a7(01e208a7): 全文不存在，旧库里就没正文
+  ! 9d2a1b3a(9d2a1b3a): 全文不存在，旧库里就没正文（已删）
+  ! f584c260(f584c260): 全文不存在，旧库里就没正文（已删）
+--------------------------------------------------------------------
+有记忆的工作区: 18 / 无记忆: 38
+  2026-10-26-19-50-27                    .workbuddy=0  .workbuddy-ai=2
+  2026-10-26-19-56-33                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-26-20-03-43                    .workbuddy=0  .workbuddy-ai=3
+  2026-10-27-18-59-22                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-27-19-11-47                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-27-20-54-19                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-28-21-56-18                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-29-21-17-11                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-29-21-22-09                    .workbuddy=0  .workbuddy-ai=1
+  2026-10-31-15-06-36                    .workbuddy=0  .workbuddy-ai=5
+  2026-11-04-22-39-29                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-07-00-08-38                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-08-14-05-47                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-12-17-33-13                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-13-21-31-13                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-13-22-28-06                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-22-17-54-36                    .workbuddy=0  .workbuddy-ai=1
+  2026-11-29-00-35-52                    .workbuddy=0  .workbuddy-ai=1
+====================================================================
