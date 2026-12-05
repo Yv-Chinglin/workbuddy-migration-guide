@@ -70,16 +70,15 @@
 
 逐条来源、引用性质与许可判定见 **[NOTICE.md](NOTICE.md)**。摘要：
 
-| 编号 | 来源 | 引用性质 | 许可状态 | 传染性 |
-|---|---|---|---|---|
-| **S1** | [华为云社区博客](https://bbs.huaweicloud.com/blogs/495537)（2026-10-08，作者 `yd_271272731`） | 「三层数据结构」等**概念参考**，零代码 / 零成段文字复制 | 页面未标注开源许可证 | 无 |
-| **S2** | [`iroha3/backup-workbuddy`](https://github.com/iroha3/backup-workbuddy)（一手 `LICENSE` = MIT） | 迁移手册**方法引用**，代码未复制进本仓库 | MIT（宽松许可） | 无 |
-| **S3** | HiBit Uninstaller 第三方教程（多来源，未核实一手文档） | 卸载器残留扫描机制转述 | 闭源软件、非开源 | 无 |
+| 编号 | 来源 | 引用性质 |
+|---|---|---|
+| **S1** | [华为云社区博客](https://bbs.huaweicloud.com/blogs/495537)（2026-10-08，作者 `yd_271272731`） | 「三层数据结构」等**概念参考**，零代码 / 零成段文字复制 |
+| **S2** | [`iroha3/backup-workbuddy`](https://github.com/iroha3/backup-workbuddy)（一手 `LICENSE` = MIT） | 迁移手册**方法引用**，代码未复制进本仓库 |
+| **S3** | HiBit Uninstaller 第三方教程（多来源，未核实一手文档） | 卸载器残留扫描机制转述 |
 
 > S1 文中 `workbuddy-asset-migration` 工具名与 `import.py --package ... --target auto` 命令，经 GitHub 搜索核实为**不存在**（`total_count=0`），本实践不依赖它。
 
 ## 许可
 
 - **本仓库采用 MIT**，见 [LICENSE](LICENSE)。
-- 判定依据：全部来源**不含传染性（copyleft）协议** —— S1 无开源许可标注、S2 为宽松 MIT、S3 为闭源软件，其余为本仓库原创，故无需沿用 GPL / AGPL / CC BY-SA 类协议；按「无则自选」原则选择 MIT。选择理由与第三方署名见 [NOTICE.md](NOTICE.md)。
 - 第三方内容**不因本仓库 MIT 而被重新许可**，各自权利归原作者。
